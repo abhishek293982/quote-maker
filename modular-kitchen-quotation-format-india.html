@@ -4,53 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modular Kitchen Quotation Format in India (GST PDF Maker) | QuoteTrail</title>
-  <meta name="description" content="Download a free Modular Kitchen Quotation Format in India (GST PDF Maker). Customize line items, GST (18%, 12%, 5%), and client details online for Modular Kitchen Manufacturers in India." />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <meta name="description" content="Free GST quotation and estimate PDF generator for Indian interior designers, solar installers, packaging suppliers, and agencies. Ready templates with instant mobile & desktop PDF download." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <style>
     :root { --navy: #0b192c; --cyan: #06b6d4; --bg: #f4f7fb; --border: #dbe3ee; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: #1e293b; }
-    header { background: var(--navy); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    header h1 { margin: 0; font-size: 20px; }
+    header { background: var(--navy); color: #fff; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; font-size: 19px; }
     header h1 span { color: var(--cyan); }
-    .badge { background: rgba(6,182,212,0.18); color: #67e8f9; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    .container { max-width: 1240px; margin: 24px auto; padding: 0 18px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; }
+    .badge { background: rgba(6,182,212,0.18); color: #67e8f9; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .container { max-width: 1240px; margin: 20px auto; padding: 0 14px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 20px; }
     @media (max-width: 920px) { .container { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
-    h2 { margin-top: 0; font-size: 17px; color: var(--navy); }
-    .templates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }
+    h2 { margin-top: 0; font-size: 16px; color: var(--navy); }
+    .templates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
     .tpl-btn { border: 1px solid var(--border); background: #f8fafc; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; text-align: left; }
     .tpl-btn.active { border-color: var(--cyan); background: #ecfeff; color: #0e7490; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px; }
-    input, textarea, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; }
-    .item-row { display: grid; grid-template-columns: 2.4fr 0.7fr 1fr 34px; gap: 8px; margin-bottom: 8px; }
-    .btn { padding: 11px 16px; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 7px; font-size: 14px; }
+    .item-row { display: grid; grid-template-columns: 2.2fr 0.7fr 1fr 34px; gap: 6px; margin-bottom: 8px; }
+    .btn { padding: 12px 16px; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-cyan { background: var(--cyan); color: #082f49; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: #334155; font-size: 12px; padding: 7px 12px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    /* PDF Preview Sheet */
-    #quote-sheet { background: #fff; padding: 32px; border: 1px solid #e2e8f0; border-radius: 6px; color: #0f172a; }
-    .q-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--navy); padding-bottom: 14px; margin-bottom: 18px; }
-    .q-title { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; }
-    table.q-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13px; }
-    table.q-table th { background: var(--navy); color: #fff; text-align: left; padding: 9px 10px; }
-    table.q-table td { border-bottom: 1px solid #e2e8f0; padding: 9px 10px; }
-    .totals { margin-left: auto; width: 260px; font-size: 13px; }
-    .totals div { display: flex; justify-content: space-between; padding: 5px 0; }
-    .totals .grand { font-size: 16px; font-weight: 800; border-top: 2px solid var(--navy); padding-top: 8px; color: var(--navy); }
-    .seo-footer { max-width: 1240px; margin: 36px auto; padding: 0 18px 40px; color: #475569; font-size: 14px; line-height: 1.6; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: #334155; font-size: 12px; padding: 7px 11px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    #quote-sheet { background: #fff; padding: 22px; border: 1px solid #e2e8f0; border-radius: 8px; color: #0f172a; overflow-x: auto; }
+    .q-head { display: flex; justify-content: space-between; border-bottom: 2px solid var(--navy); padding-bottom: 12px; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+    .q-title { font-size: 20px; font-weight: 800; color: var(--navy); }
+    table.q-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+    table.q-table th { background: var(--navy); color: #fff; text-align: left; padding: 8px; }
+    table.q-table td { border-bottom: 1px solid #e2e8f0; padding: 8px; }
+    .totals { margin-left: auto; width: 250px; font-size: 13px; }
+    .totals div { display: flex; justify-content: space-between; padding: 4px 0; }
+    .totals .grand { font-size: 15px; font-weight: 800; border-top: 2px solid var(--navy); padding-top: 7px; color: var(--navy); }
+    .seo-footer { max-width: 1240px; margin: 28px auto; padding: 0 14px 40px; color: #475569; font-size: 14px; line-height: 1.6; }
+    /* Modal for Pilot Request */
+    .modal-bg { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.65); z-index:999; align-items:center; justify-content:center; padding:16px; }
+    .modal-box { background:#fff; max-width:440px; width:100%; border-radius:14px; padding:24px; box-shadow:0 15px 40px rgba(0,0,0,0.25); }
   </style>
 </head>
 <body>
   <header>
     <h1>Modular Kitchen Quotation Format in India (GST PDF Maker)</h1>
-    <span class="badge">100% Free · No Login Required</span>
+    <span class="badge">100% Free · Works on Mobile & Desktop</span>
   </header>
 
   <div class="container">
-    <!-- Left Form -->
     <div class="card">
       <h2>1. Pick an Industry Template</h2>
       <div class="templates">
@@ -67,10 +70,13 @@
       </div>
       <div class="grid-2">
         <div><label>Client / Company Name</label><input id="clientName" value="Mehta Residency Builders" oninput="render()" /></div>
-        <div><label>Client Phone & Email</label><input id="clientContact" value="+91 98765 43210 | projects@mehtabuilders.in" oninput="render()" /></div>
+        <div><label>Client Phone</label><input id="clientPhone" value="9876543210" oninput="render()" /></div>
       </div>
       <div class="grid-2">
+        <div><label>Client Email</label><input id="clientEmail" value="projects@mehtabuilders.in" oninput="render()" /></div>
         <div><label>Quotation Number</label><input id="quoteNo" value="QT/2026/108" oninput="render()" /></div>
+      </div>
+      <div class="grid-2">
         <div><label>GST Rate (%)</label>
           <select id="gstRate" onchange="render()">
             <option value="18" selected>18% GST (Standard)</option>
@@ -79,30 +85,25 @@
             <option value="0">0% (No GST)</option>
           </select>
         </div>
+        <div><label>Validity / Payment Terms</label><input id="terms" value="Valid for 15 days. 50% advance with PO." oninput="render()" /></div>
       </div>
 
       <h2>3. Line Items</h2>
       <div id="items-editor"></div>
       <button class="btn btn-outline" onclick="addItem()">+ Add Line Item</button>
 
-      <div style="margin-top:12px;">
-        <label>Payment Terms & Validity</label>
-        <input id="terms" value="Valid for 15 days. 50% advance with PO, balance on delivery." oninput="render()" />
-      </div>
-
       <div class="actions">
         <button class="btn btn-primary" onclick="downloadPDF()">⬇️ Download GST PDF</button>
-        <a id="trackBtn" class="btn btn-cyan" href="#" target="_blank">⏰ Track Follow-Ups for This Quote</a>
+        <button class="btn btn-cyan" onclick="openPilotModal()">⏰ Auto-Track Follow-Ups</button>
       </div>
     </div>
 
-    <!-- Right Live Preview -->
     <div class="card">
       <h2>Live Quotation Preview</h2>
       <div id="quote-sheet">
         <div class="q-head">
           <div>
-            <div style="font-size:18px;font-weight:800;" id="p-bizName"></div>
+            <div style="font-size:17px;font-weight:800;" id="p-bizName"></div>
             <div style="font-size:12px;color:#475569;margin-top:4px;" id="p-bizMeta"></div>
           </div>
           <div style="text-align:right;">
@@ -112,15 +113,14 @@
           </div>
         </div>
 
-        <div style="background:#f8fafc;padding:12px;border-radius:6px;font-size:13px;">
-          <b>Bill To:</b><br />
-          <span id="p-clientName" style="font-weight:700;font-size:14px;"></span><br />
-          <span id="p-clientContact" style="color:#475569;"></span>
+        <div style="background:#f8fafc;padding:10px;border-radius:6px;font-size:13px;">
+          <b>Bill To:</b> <span id="p-clientName" style="font-weight:700;"></span><br />
+          <span id="p-clientContact" style="color:#475569;font-size:12px;"></span>
         </div>
 
         <table class="q-table">
           <thead>
-            <tr><th>Description</th><th style="width:65px;">Qty</th><th style="width:110px;">Rate (INR)</th><th style="width:120px;">Amount (INR)</th></tr>
+            <tr><th>Description</th><th style="width:55px;">Qty</th><th style="width:95px;">Rate (INR)</th><th style="width:105px;">Amount (INR)</th></tr>
           </thead>
           <tbody id="p-rows"></tbody>
         </table>
@@ -131,16 +131,33 @@
           <div class="grand"><span>Grand Total:</span><span id="p-grand"></span></div>
         </div>
 
-        <div style="margin-top:24px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:12px;color:#475569;">
-          <b>Terms & Conditions:</b> <span id="p-terms"></span>
+        <div style="margin-top:18px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:12px;color:#475569;">
+          <b>Terms:</b> <span id="p-terms"></span>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilot Request Modal (Prevents random PDF spam to your personal tracker) -->
+  <div id="pilotModal" class="modal-bg" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:#0b192c;">Never Lose a Quotation to Forgotten Follow-Ups</h3>
+      <p style="font-size:14px;color:#475569;line-height:1.5;">
+        Want your own private <b>QuoteTrail Telegram Bot</b>? Forward any PDF quotation and get automatic <b>Day 2, Day 5 & Day 10</b> 1-tap WhatsApp follow-up alerts.
+      </p>
+      <p style="font-size:13px;background:#ecfeff;color:#0e7490;padding:10px;border-radius:8px;font-weight:600;">
+        Free 14-day pilot setup (₹499/month after only if it helps close extra deals).
+      </p>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <a id="pilotEmailLink" class="btn btn-primary" href="#" style="flex:1;">📩 Request Free 14-Day Pilot</a>
+        <button class="btn btn-outline" onclick="document.getElementById('pilotModal').style.display='none'">Close</button>
       </div>
     </div>
   </div>
 
   <div class="seo-footer">
     <h3>Why Use QuoteTrail's Free GST Quotation Generator?</h3>
-    <p>Create professional, tax-ready Indian business quotations in seconds without creating an account. Designed for interior designers, solar EPC contractors, corrugated packaging manufacturers, and digital agencies. Once you download your PDF, click <b>Track Follow-Ups for This Quote</b> to get automated Day 2, Day 5, and Day 10 WhatsApp follow-up reminders so your estimates never go cold.</p>
+    <p>Create professional, tax-ready Indian business quotations in seconds on mobile or desktop without creating an account. Built for interior designers, solar EPC contractors, corrugated packaging manufacturers, and digital agencies.</p>
   </div>
 
   <script>
@@ -224,57 +241,170 @@
       return "INR " + Math.round(n).toLocaleString("en-IN");
     }
 
+    function getTotals() {
+      const sub = items.reduce((acc, it) => acc + ((it.qty || 0) * (it.rate || 0)), 0);
+      const gstRate = Number(document.getElementById('gstRate').value);
+      const gst = sub * (gstRate / 100);
+      return { sub, gstRate, gst, grand: sub + gst };
+    }
+
     function render() {
       const bizName = document.getElementById('bizName').value;
       const bizMeta = document.getElementById('bizMeta').value;
       const clientName = document.getElementById('clientName').value;
-      const clientContact = document.getElementById('clientContact').value;
+      const clientPhone = document.getElementById('clientPhone').value;
+      const clientEmail = document.getElementById('clientEmail').value;
       const quoteNo = document.getElementById('quoteNo').value;
-      const gstRate = Number(document.getElementById('gstRate').value);
       const terms = document.getElementById('terms').value;
+      const { sub, gstRate, gst, grand } = getTotals();
 
       document.getElementById('p-bizName').textContent = bizName;
       document.getElementById('p-bizMeta').textContent = bizMeta;
       document.getElementById('p-clientName').textContent = clientName;
-      document.getElementById('p-clientContact').textContent = clientContact;
+      document.getElementById('p-clientContact').textContent = `Phone: ${clientPhone} | Email: ${clientEmail}`;
       document.getElementById('p-quoteNo').textContent = quoteNo;
-      document.getElementById('p-date').textContent = new Date().toLocaleDateString("en-GB");
+      document.getElementById('p-date').textContent = new Date().toISOString().slice(0, 10);
       document.getElementById('p-terms').textContent = terms;
 
-      let sub = 0;
       document.getElementById('p-rows').innerHTML = items.map(it => {
         const amt = (it.qty || 0) * (it.rate || 0);
-        sub += amt;
         return `<tr><td>${it.desc}</td><td>${it.qty}</td><td>${(it.rate||0).toLocaleString("en-IN")}</td><td>${amt.toLocaleString("en-IN")}</td></tr>`;
       }).join('');
 
-      const gst = sub * (gstRate / 100);
-      const grand = sub + gst;
       document.getElementById('p-sub').textContent = fmtINR(sub);
       document.getElementById('p-gstLabel').textContent = `GST (${gstRate}%):`;
       document.getElementById('p-gst').textContent = fmtINR(gst);
       document.getElementById('p-grand').textContent = fmtINR(grand);
+    }
 
-      // Update inbound QuoteTrail tracking link
-      const subject = encodeURIComponent(`Track Quotation ${quoteNo} — ${clientName} (${fmtINR(grand)})`);
-      const body = encodeURIComponent(
-        `Hi QuoteTrail Team,\n\nPlease track follow-ups for my quotation:\n` +
-        `Client: ${clientName}\nContact: ${clientContact}\nQuote No: ${quoteNo}\nAmount: ${fmtINR(grand)}\n\n` +
-        `(Attach your downloaded PDF quotation here)`
-      );
-      document.getElementById('trackBtn').href = `mailto:nexafinds424@gmail.com?subject=${subject}&body=${body}`;
+    function openPilotModal() {
+      const bizName = document.getElementById('bizName').value || "My Business";
+      const subj = encodeURIComponent(`QuoteTrail 14-Day Free Pilot Request — ${bizName}`);
+      const body = encodeURIComponent(`Hi QuoteTrail Team,\n\nI just created a quotation on QuoteTrail Quote Maker for ${bizName} and would like to activate a private 14-day free pilot bot for automated WhatsApp follow-ups.\n\nMy Phone/WhatsApp: \nBusiness Type: `);
+      document.getElementById('pilotEmailLink').href = `mailto:nexafinds424@gmail.com?subject=${subj}&body=${body}`;
+      document.getElementById('pilotModal').style.display = 'flex';
     }
 
     function downloadPDF() {
-      const element = document.getElementById('quote-sheet');
-      const qNo = (document.getElementById('quoteNo').value || "quotation").replace(/[^a-zA-Z0-9_-]/g, "_");
-      html2pdf().set({
-        margin: 10,
-        filename: `${qNo}.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(element).save();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+      const bizName = document.getElementById('bizName').value || "Business Name";
+      const bizMeta = document.getElementById('bizMeta').value || "";
+      const clientName = document.getElementById('clientName').value || "Client Name";
+      const clientPhone = document.getElementById('clientPhone').value || "";
+      const clientEmail = document.getElementById('clientEmail').value || "";
+      const quoteNo = document.getElementById('quoteNo').value || "QT-2026-001";
+      const quoteDate = new Date().toISOString().slice(0, 10);
+      const terms = document.getElementById('terms').value || "";
+      const { sub, gstRate, gst, grand } = getTotals();
+
+      // Top Navy Header Bar
+      doc.setFillColor(11, 25, 44);
+      doc.rect(0, 0, 210, 32, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text(bizName, 14, 15);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(203, 213, 225);
+      doc.text(bizMeta, 14, 22);
+
+      doc.setTextColor(6, 182, 212);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.text("QUOTATION", 196, 16, { align: "right" });
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.text(`Quote No: ${quoteNo}`, 196, 22, { align: "right" });
+      doc.text(`Date: ${quoteDate}`, 196, 27, { align: "right" });
+
+      // Client Box (Structured for clean reading & 100% QuoteTrail parsing)
+      doc.setFillColor(248, 250, 252);
+      doc.roundedRect(14, 39, 182, 26, 2, 2, 'F');
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text("Bill To:", 18, 46);
+      doc.setFontSize(11);
+      doc.text(clientName, 18, 52);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(71, 85, 105);
+      doc.text(`Phone: ${clientPhone}   |   Email: ${clientEmail}`, 18, 59);
+
+      // Line Items Table
+      const rows = items.map((it, idx) => [
+        String(idx + 1),
+        it.desc,
+        String(it.qty || 0),
+        (it.rate || 0).toLocaleString("en-IN"),
+        ((it.qty || 0) * (it.rate || 0)).toLocaleString("en-IN")
+      ]);
+
+      doc.autoTable({
+        startY: 72,
+        head: [['#', 'Description', 'Qty', 'Rate (INR)', 'Amount (INR)']],
+        body: rows,
+        theme: 'grid',
+        headStyles: { fillColor: [11, 25, 44], textColor: 255, fontStyle: 'bold', fontSize: 9.5 },
+        bodyStyles: { fontSize: 9.5, textColor: [30, 41, 59] },
+        columnStyles: {
+          0: { cellWidth: 10 },
+          1: { cellWidth: 96 },
+          2: { cellWidth: 18, halign: 'right' },
+          3: { cellWidth: 28, halign: 'right' },
+          4: { cellWidth: 30, halign: 'right' }
+        },
+        margin: { left: 14, right: 14 }
+      });
+
+      const finalY = doc.lastAutoTable.finalY + 10;
+
+      // Totals Block
+      doc.setFontSize(10);
+      doc.setTextColor(51, 65, 85);
+      doc.text("Subtotal:", 142, finalY);
+      doc.text(fmtINR(sub), 196, finalY, { align: "right" });
+
+      doc.text(`GST (${gstRate}%):`, 142, finalY + 6);
+      doc.text(fmtINR(gst), 196, finalY + 6, { align: "right" });
+
+      doc.setDrawColor(11, 25, 44);
+      doc.setLineWidth(0.5);
+      doc.line(140, finalY + 9, 196, finalY + 9);
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(11, 25, 44);
+      doc.text("Grand Total:", 142, finalY + 15);
+      doc.text(fmtINR(grand), 196, finalY + 15, { align: "right" });
+
+      // Terms
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(71, 85, 105);
+      doc.text("Terms & Conditions:", 14, finalY + 26);
+      doc.setFont("helvetica", "normal");
+      doc.text(terms, 14, finalY + 32);
+
+      // Subtle Diagonal Watermark + Clean Footer Branding
+      doc.saveGraphicsState();
+      doc.setGState(new doc.GState({ opacity: 0.06 }));
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(42);
+      doc.setTextColor(11, 25, 44);
+      doc.text("QuoteTrail", 105, 165, { align: "center", angle: 32 });
+      doc.restoreGraphicsState();
+
+      doc.setFontSize(8.5);
+      doc.setTextColor(148, 163, 184);
+      doc.text("Generated free via QuoteTrail GST Quotation Maker · abhishek293982.github.io/quote-maker", 105, 287, { align: "center" });
+
+      const cleanFile = quoteNo.replace(/[^a-zA-Z0-9_-]/g, "_") + ".pdf";
+      doc.save(cleanFile);
     }
 
     renderEditor();
