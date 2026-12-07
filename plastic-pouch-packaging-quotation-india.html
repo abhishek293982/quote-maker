@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Flexible & Pouch Packaging Quotation Format India | QuoteTrail</title>
-  <meta name="description" content="Free GST quotation and estimate PDF generator for Indian interior designers, solar installers, packaging suppliers, and agencies. Ready templates with instant mobile & desktop PDF download." />
+  <meta name="description" content="Professional GST quotation and estimate PDF generator for Indian interior designers, solar installers, packaging suppliers, and agencies. Ready templates with instant mobile & desktop PDF download." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <style>
@@ -50,7 +50,7 @@
 <body>
   <header>
     <h1>Flexible & Pouch Packaging Quotation Format India</h1>
-    <span class="badge">100% Free · Works on Mobile & Desktop</span>
+    <span class="badge">Instant PDF · Works on Mobile & Desktop</span>
   </header>
 
   <div class="container">
@@ -146,17 +146,17 @@
         Want your own private <b>QuoteTrail Telegram Bot</b>? Forward any PDF quotation and get automatic <b>Day 2, Day 5 & Day 10</b> 1-tap WhatsApp follow-up alerts.
       </p>
       <p style="font-size:13px;background:#ecfeff;color:#0e7490;padding:10px;border-radius:8px;font-weight:600;">
-        Free 14-day pilot setup (₹499/month after only if it helps close extra deals).
+        Full automated Telegram + WhatsApp follow-up tracking — ₹499/month (or ₹4,999/year).
       </p>
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-        <a id="pilotEmailLink" class="btn btn-primary" href="#" style="flex:1;">📩 Request Free 14-Day Pilot</a>
+        <a id="pilotEmailLink" class="btn btn-primary" href="#" style="flex:1;">🚀 Activate QuoteTrail (₹499/mo)</a>
         <button class="btn btn-outline" onclick="document.getElementById('pilotModal').style.display='none'">Close</button>
       </div>
     </div>
   </div>
 
   <div class="seo-footer">
-    <h3>Why Use QuoteTrail's Free GST Quotation Generator?</h3>
+    <h3>Why Use QuoteTrail's GST Quotation Generator?</h3>
     <p>Create professional, tax-ready Indian business quotations in seconds on mobile or desktop without creating an account. Built for interior designers, solar EPC contractors, corrugated packaging manufacturers, and digital agencies.</p>
   </div>
 
@@ -279,8 +279,8 @@
 
     function openPilotModal() {
       const bizName = document.getElementById('bizName').value || "My Business";
-      const subj = encodeURIComponent(`QuoteTrail 14-Day Free Pilot Request — ${bizName}`);
-      const body = encodeURIComponent(`Hi QuoteTrail Team,\n\nI just created a quotation on QuoteTrail Quote Maker for ${bizName} and would like to activate a private 14-day free pilot bot for automated WhatsApp follow-ups.\n\nMy Phone/WhatsApp: \nBusiness Type: `);
+      const subj = encodeURIComponent(`QuoteTrail Plan Activation Request (₹499/mo) — ${bizName}`);
+      const body = encodeURIComponent(`Hi QuoteTrail Team,\n\nI just created a quotation on QuoteTrail Quote Maker for ${bizName} and would like to activate a private QuoteTrail bot (₹499/month plan) for automated WhatsApp follow-ups.\n\nMy Phone/WhatsApp: \nBusiness Type: `);
       document.getElementById('pilotEmailLink').href = `mailto:nexafinds424@gmail.com?subject=${subj}&body=${body}`;
       document.getElementById('pilotModal').style.display = 'flex';
     }
@@ -401,7 +401,7 @@
 
       doc.setFontSize(8.5);
       doc.setTextColor(148, 163, 184);
-      doc.text("Generated free via QuoteTrail GST Quotation Maker · abhishek293982.github.io/quote-maker", 105, 287, { align: "center" });
+      doc.text("Generated via QuoteTrail · Automated Follow-Up Tracker · abhishek293982.github.io/quote-maker", 105, 287, { align: "center" });
 
       const cleanFile = quoteNo.replace(/[^a-zA-Z0-9_-]/g, "_") + ".pdf";
       doc.save(cleanFile);
